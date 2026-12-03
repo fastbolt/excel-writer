@@ -21,8 +21,13 @@ jobs:
         steps:
             -   uses: actions/checkout@master
 
-            -   name: Psalm
-                uses: docker://ghcr.io/psalm/psalm-github-actions
+            -   name: Set up PHP
+                uses: shivammathur/setup-php@v2
                 with:
-                    composer_require_dev: true
-                    composer_ignore_platform_reqs: true
+                    php-version: '8.3'
+
+            -   name: Install dependencies
+                run: composer update --prefer-dist --no-progress --ignore-platform-req="ext-*"
+
+            -   name: Psalm
+                run: vendor/bin/psalm
