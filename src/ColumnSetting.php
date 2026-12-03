@@ -22,7 +22,7 @@ class ColumnSetting
     public const FORMAT_FLOAT      = 'float';
     public const FORMAT_STRING     = 'string';
     public const FORMAT_DATE       = 'datetime';
-    public const FOMRAT_PERCENTAGE = 'percentage';
+    public const FORMAT_PERCENTAGE = 'percentage';
     public const FORMAT_CURRENCY_EUR   = 'currency_eur';
     public const FORMAT_CURRENCY_USD   = 'currency_usd';
 
@@ -93,7 +93,7 @@ class ColumnSetting
             self::FORMAT_DATE => new DateFormatter(),
             self::FORMAT_INTEGER => new IntegerFormatter(),
             self::FORMAT_FLOAT => new FloatFormatter($this),
-            self::FOMRAT_PERCENTAGE => new PercentageFormatter($this),
+            self::FORMAT_PERCENTAGE => new PercentageFormatter($this),
             self::FORMAT_CURRENCY_EUR => new CurrencyFormatter($this, CurrencyFormatter::CURRENCY_EUR),
             self::FORMAT_CURRENCY_USD => new CurrencyFormatter($this, CurrencyFormatter::CURRENCY_USD),
             default => new StringFormatter(),

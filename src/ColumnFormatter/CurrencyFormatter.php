@@ -24,7 +24,7 @@ class CurrencyFormatter extends BaseFormatter
     private string $currency;
 
     /**
-     * @param ColumnSetting       $column
+     * @param ColumnSetting $column
      * @param 'EUR'|'USD' $currency
      */
     public function __construct(ColumnSetting $column, string $currency)
@@ -50,7 +50,7 @@ class CurrencyFormatter extends BaseFormatter
         return match ($this->currency) {
             self::CURRENCY_EUR => NumberFormat::FORMAT_CURRENCY_EUR,
             self::CURRENCY_USD => NumberFormat::FORMAT_CURRENCY_USD,
-            default => throw new OutOfRangeException("Currency  " . $this->currency . " is not supported"),
+            default => throw new OutOfRangeException("Currency " . $this->currency . " is not supported"),
         };
     }
 }
